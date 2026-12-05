@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Animation Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101018;color:white;
+ font-family:Arial,sans-serif;padding:18px;
+}
+header{padding:12px 0 22px}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.sub{color:#999;font-size:13px;margin-top:7px}
+h2{font-size:19px;margin-top:25px}
+.panel{
+ background:#1d1d29;border:1px solid #343444;
+ padding:16px;border-radius:16px;margin-top:12px;
+}
+label{display:block;color:#bbb;font-size:13px;margin:13px 0 8px}
+input,textarea,select{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #414154;background:#11111b;
+ color:white;font-size:14px;
+}
+textarea{height:110px;resize:vertical}
+button{
+ border:0;border-radius:11px;padding:14px;
+ font-weight:bold;font-size:14px;cursor:pointer;
+}
+.primary{width:100%;background:#8b5cf6;color:white;margin-top:16px}
+.secondary{background:#303044;color:white}
+.preview{
+ height:190px;background:linear-gradient(135deg,#27203f,#111827);
+ border-radius:13px;display:flex;align-items:center;
+ justify-content:center;text-align:center;color:#bbb;
+ padding:15px;margin-top:12px;
+}
+.characters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.character{
+ background:#29283a;border-radius:12px;padding:15px;
+ text-align:center;border:1px solid #414154;
+}
+.character span{font-size:35px}
+.character p{margin:8px 0 0;font-size:13px}
+.small{font-size:12px;color:#999}
+footer{text-align:center;color:#777;font-size:12px;margin:30px 0}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ AI ANIMATION</div>
+ <div class="sub">3D Cartoon Animation Studio</div>
+</header>
+
+<div class="panel">
+ <h2>🎬 Buat Animasi Baru</h2>
+ <label>Judul cerita</label>
+ <input id="judul" placeholder="Contoh: Petualangan Alwi">
+
+ <label>Deskripsikan cerita animasi</label>
+ <textarea id="cerita" placeholder="Contoh: Seorang anak Indonesia sedang berjalan di kampung, bertemu temannya dan mulai bercanda..."></textarea>
+
+ <label>Gaya animasi</label>
+ <select id="gaya">
+  <option>3D Cartoon Cinematic</option>
+  <option>3D Comedy Animation</option>
+  <option>3D Realistic Cartoon</option>
+ </select>
+
+ <label>Durasi video</label>
+ <select id="durasi">
+  <option>15 detik</option>
+  <option>30 detik</option>
+  <option>60 detik</option>
+ </select>
+
+ <label>Rasio video</label>
+ <select id="rasio">
+  <option>16:9 - YouTube</option>
+  <option>9:16 - TikTok</option>
+  <option>1:1 - Instagram</option>
+ </select>
+
+ <button class="primary" onclick="buat()">✨ BUAT ANIMASI</button>
+ <div class="small" id="status"></div>
+</div>
+
+<h2>👥 Karakter Animasi</h2>
+<div class="panel">
+ <div class="characters">
+  <div class="character">
+   <span>👦</span>
+   <p>Alwi</p>
+   <div class="small">Karakter utama</div>
+  </div>
+  <div class="character">
+   <span>👨</span>
+   <p>Rizky</p>
+   <div class="small">Teman Alwi</div>
+  </div>
+  <div class="character">
+   <span>👳</span>
+   <p>Pak Ujang</p>
+   <div class="small">Warga kampung</div>
+  </div>
+  <div class="character">
+   <span>👦</span>
+   <p>Andi</p>
+   <div class="small">Teman sekolah</div>
+  </div>
+ </div>
+</div>
+
+<h2>🎥 Pratinjau Animasi</h2>
+<div class="preview" id="preview">
+ Pratinjau cerita akan muncul di sini
+</div>
+
+<div class="panel">
+ <h2>📖 Hasil Cerita</h2>
+ <div id="hasil" class="small">Belum ada cerita dibuat.</div>
+</div>
+
+<footer>AI ANIMATION STUDIO · Versi 1.0</footer>
+
+<script>
+function buat(){
+ const judul=document.getElementById('judul').value;
+ const cerita=document.getElementById('cerita').value;
+ const gaya=document.getElementById('gaya').value;
+ const durasi=document.getElementById('durasi').value;
+ const rasio=document.getElementById('rasio').value;
+
+ if(!judul || !cerita){
+  alert('Isi judul dan cerita dulu!');
+  return;
+ }
+
+ document.getElementById('status').innerText=
+ 'Cerita berhasil disiapkan!';
+
+ document.getElementById('preview').innerHTML=
+ '<div><div style="font-size:45px">🎬</div><b>'+
+ judul+'</b><p>'+gaya+'</p><span class="small">Konsep animasi · '+durasi+'</span></div>';
+
+ document.getElementById('hasil').innerHTML=
+ '<b>'+judul+'</b><br><br>'+
+ cerita+'<br><br>Gaya: '+gaya+
+ '<br>Durasi: '+durasi+'<br>Rasio: '+rasio;
+}
+</script>
+</body>
+</html>
